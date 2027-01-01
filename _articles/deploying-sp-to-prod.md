@@ -12,7 +12,7 @@ Here is a list of items that need to be completed to deploy the configuration fo
 2. Ensure that the **Integration IAA or MOU Confirmed** is checked on the left-hand column of ZenDesk, along with **Integration Details Confirmed**.
 
 3. Ensure that the production configuration has been provided by the partner (e.g. valid Dashboard URL in the ZenDesk ticket) and includes the following:
-  * If the app does not have a logo, then the partner will need to upload one before it can be deployed. You can find the [logo guidelines here](https://developers.login.gov/design-guidelines/#agency-logo-guidelines).
+  * If the app does not have a logo, then the partner will need to upload one before it can be deployed. You can find the [logo guidelines here](https://developers.login.gov/user-experience/agency-logo/#agency-logo-specifications).
 
 4. Create a PR in the [identity-idp-config](https://github.com/18f/identity-idp-config) repo that follows the instructions outlined in [Partner Success Engineer Workflow](https://docs.google.com/document/d/1WnTCdR8fwt46Eca1EHGQzyjnxfqhGfPe4uFti3PhVbg/edit#heading=h.pawq0m2tiuo3).
 
