@@ -21,7 +21,7 @@ Required settings:
 - `buckets (Hash)`: Can set the percentage of users who will experience the A/B test experience vs. the present default experience, as well as if the test is enabled. 
 
 #### Unit Testing
-The team **strongly encourages** that all A/B tests have a corresponding unit test in `spec/config/initializers/ab_test_spec.rb`. Your test should demonstrate that:
+The team **strongly encourages** that all A/B tests have a corresponding unit test in `spec/config/initializers/ab_tests_spec.rb`. Your test should demonstrate that:
 - Your buckets are configured correctly
 - Bucket values are set as valid integers
 - Returns the correct bucket when your A/B test is enabled
@@ -29,7 +29,7 @@ The team **strongly encourages** that all A/B tests have a corresponding unit te
 #### Configuration
 Configurations related to testing percentages are added in `lib/identity_config.rb`. A common practice in the config values sis that the name has some kind of indicator that it is related to a specific test. Some examples in the application include:
 - `config.add(:idv_acuant_sdk_upgrade_a_b_testing_percent, type: :integer)`
-- `config.add(:recommend_webauthn_platform_for_sms_ab_test_account_creation_percent, type: :integer)`
+- `config.add(:account_creation_passkey_auto_prompt_percent, type: :integer)`
 
 ## Logging
 A/B tests now live as a key on the `properties.event_properties` hash. Below is an example of how to write a query based on a specific test
