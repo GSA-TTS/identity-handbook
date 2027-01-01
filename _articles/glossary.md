@@ -261,7 +261,7 @@ A trusted entity that establishes and vouches for the identity or attributes of 
 
 ### RFC
 **Request for Comments**
-An [RFC](https://en.wikipedia.org/wiki/Request_for_Comments) is a document format format publishing a plan and requesting feedback. We have our own [RFC template]({% link _articles/product-artifacts.md %}#rfcs).
+An [RFC](https://en.wikipedia.org/wiki/Request_for_Comments) is a document format for publishing a plan and requesting feedback. We have our own [RFC template]({% link _articles/product-artifacts.md %}#rfcs).
 
 
 ### RP

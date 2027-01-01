@@ -19,5 +19,5 @@ All of the above documents are in the `config/` folder.
 
 The script has proven to be fragile when Amazon adds/deletes contents from the any of the source pages. Added footnotes are a common reason why script failures happen. Ways that script-related failures have been fixed in the past include:
 - Make updates to the [SMS support script](https://github.com/18F/identity-idp/blob/3112ac7782f0e35073aed94407ced3134261dc29/lib/pinpoint_supported_countries.rb#L73).
-- Making manual additions/deletions to to `pinpoint_overrides.yml`
+- Making manual additions/deletions to `pinpoint_overrides.yml`
 - Re-running the GitLab pipeline.

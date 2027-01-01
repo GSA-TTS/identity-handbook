@@ -68,7 +68,7 @@ any path.
   attempt to upload their documents within the specified time
   window. Default: 5 tries
 
-- `doc_auth_attempts_window_in_minutes` - The length of time to
+- `doc_auth_attempt_window_in_minutes` - The length of time to
   consider when determining whether a user is rate limited. Default: 6
   hours.
 
@@ -230,23 +230,30 @@ When the user is entering a one-time code, rate limiting is
 handled by code which is common to both OTP entry during
 identity verification _and_ during user login.
 
-The actual rate limit count is stored on the `User` class. Most of the
-code is in the `UserOtpMethods` concern, with a small bit of it still
-in `User`.
+Requests for codes are counted for each phone number by the
+`OtpRateLimiter` class. Incorrect codes are counted separately, on the
+`User` class.
 
 By default, the user is allowed to request 10 one-time codes
-within 10 minutes.
+within 5 minutes.
 
 If the user requests more than 10, they are blocked from further
 access, and must wait 10 minutes before being allowed to continue.
 
 ### Settings
-`:login_otp_confirmation_max_attempts` - The maximum number of OTP
+`otp_delivery_blocklist_maxretry` - The number of one-time codes that
+can be requested for a phone number within the specified time window.
+Default: 10 requests.
+
+`otp_delivery_blocklist_findtime` - The length of time, in minutes, to
+consider when counting requests. Default: 5 minutes.
+
+`login_otp_confirmation_max_attempts` - The maximum number of OTP
  entry attempts that the user is allowed before their account is
  temporarily locked. Default: 10 tries.
 
-`:lockout_period_in_minutes` - The length of time that a use must wait
-after being locked out for too many OTP requests before they are
+`lockout_period_in_minutes` - The length of time that a user must wait
+after being locked out for too many OTP requests or entries before they are
 allowed to try again. Default: 10 minutes.
 
 ### How to trigger
@@ -265,8 +272,8 @@ but cannot log in after logging out.
 ### Description
 This is the rate limiter for a user's requests for USPS paper (also
 sometimes called GPO) letters.  This is a completely independent set
-of rate limiting code in the `GpoMail` class, which implements two
-rate limits.
+of rate limiting code in the `Idv::GpoVerifyByMailPolicy` class, which
+implements two rate limits.
 
 - First, a user is not allowed more than a certain number of letter
   requests within a time window (this is similar to the other rate
@@ -279,12 +286,11 @@ rate limits.
   within 30 days, and must wait 24 hours after requesting a letter
   before they are allowed to request another. 
 
-  (n.b. - there is an override for this in `application.yml` if the
-  RUBY_ENV environment variable is set to `test`. In that case, users
-  are restricted to 2 letters per 30 day window; the delay is still 24
-  hours. This setting is used by the automated test suite in CI and
-  also for local development. It makes the tests simpler to have a
-  lower rate limiting threshold.)
+  (n.b. - there is an override for this in `application.yml.default`
+  for the `test` environment. In that case, users are restricted to 2
+  letters per 30 day window; the delay is still 24 hours. This setting
+  is used by the automated test suite. It makes the tests simpler to
+  have a lower rate limiting threshold.)
 
 ### Settings
 `max_mail_events` - The maximum number of times that a user may
@@ -307,5 +313,5 @@ On the screen to enter their verification code, the user is not
 presented with the option to request another letter, and they are
 shown a warning banner explaining why.
 
-[Rate limited]({{site.baseurl}}/images/gpo_letter_request_rate_limited.png)
+![Rate limited]({{site.baseurl}}/images/gpo_letter_request_rate_limited.png)
 

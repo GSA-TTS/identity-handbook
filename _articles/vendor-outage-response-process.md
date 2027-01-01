@@ -71,7 +71,6 @@ individually. Each is controlled by a configuration flag:
 | vendor     | flag(s)                                                                                                                       |
 |------------|-------------------------------------------------------------------------------------------------------------------------------|
 | AAMVA      | See [manually disable identity verification](#manually-disable-identity-verification)                                         |
-| Acuant     | `vendor_status_acuant`                                                                                                        |
 | LexisNexis | `vendor_status_lexisnexis_instant_verify` <br> `vendor_status_lexisnexis_phone_finder` <br> `vendor_status_lexisnexis_trueid` |
 | Pinpoint   | `vendor_status_sms` <br> `vendor_status_voice`                                                                                |
 
@@ -87,7 +86,7 @@ identity verification will be disabled.
 
 As an overview:
 
-- Setting `full_outage` for `acuant`, `lexisnexis_instant_verify`, or
+- Setting `full_outage` for `lexisnexis_instant_verify` or
   `lexisnexis_trueid` turns off pretty much everything. Identity verification
   is completely unavailable.
 
@@ -109,13 +108,6 @@ As an overview:
   not be offered this choice.
 
 The precise effects of each flag are:
-
-#### `vendor_status_acuant`
-  - Users will not be able to enter or re-enter the identity
-    verification flow.
-
-  - A user who has reset their password and does not have their
-    personal key will not be able to reactivate their profile
 
 #### `vendor_status_lexisnexis_instant_verify`
   - Users will not be able to enter or re-enter the identity

@@ -403,7 +403,7 @@ The env runner has to be able to complete these tasks to come up properly:
   requires the `gitlab_config_s3_bucket` tag on the instance to be properly
   set to the proper gitlab config bucket, network access to the
   s3 endpoint, and permissions to read objects from it.
-* *Be able to talk to the proxy.*  It needs network access to the the proxy
+* *Be able to talk to the proxy.*  It needs network access to the proxy
   on the `http://obproxy-env-runner.login.gov.internal:3128` url.
 * *Be able to query the gitlab endpoint through the proxy.*  The proxy must
   allow it in the `/etc/squid/domain-allowlist.conf` file, the endpoint needs

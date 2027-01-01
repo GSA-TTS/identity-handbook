@@ -64,7 +64,7 @@ A pull request should be created from that latest branch to production: **`stage
 #### Share the pull request in `#login-prod-changes`
 Use the `/Announce pending Login.gov release PR` workflow in `#login-prod-changes` to announce the start of the deployment
 - Choose `PIV/CAC (identity-pki)` for the application
-- Enter the the PR link
+- Enter the PR link
 - The workflow will send a notification to the `#login-prod-changes` channel and [cross-post](https://slack.com/help/articles/203274767-Share-messages-in-Slack) to the `#login-appdev` and `#login-delivery` channels for awareness.
 
 ![Announce release PR workflow]({{ site.baseurl }}/images/announce-release-pr-workflow.png)
@@ -76,7 +76,7 @@ create a git commit with an explicit merge strategy to "true-up" with the `main`
 `stages/prod` with whatever is on `main`)
 
 ```bash
-cd identity-$REPO
+cd identity-pki
 git checkout stages/rc-2020-06-17 # CHANGE THIS DATE
 git merge -s ours origin/stages/prod # custom merge strategy
 git push -u origin HEAD
@@ -124,9 +124,9 @@ Staging used to be deployed by this process, but this was changed to deploy the 
     aws-vault exec prod-power -- ./bin/scale-remove-old-instances prod pivcac
     ```
 
-7. Set a timer for one hour, then check NewRelic again for errors.
+8. Set a timer for one hour, then check NewRelic again for errors.
 
-8. If everything looks good, the deploy is complete.
+9. If everything looks good, the deploy is complete.
 
 #### Creating a Release (Production only)
 

@@ -7,7 +7,7 @@ export function localTimezoneName() {
  * @return converted to local time such as "8pm", "2:30pm"
  */
 export function convertToLocal(utcTime: string) {
-  const match = utcTime.match(/(\d+)(:(\d+))?\s*([ap].?m)/i);
+  const match = utcTime.match(/(\d+)(:(\d+))?\s*([ap]\.?m)/i);
 
   if (!match) {
     return "N/A";
@@ -18,7 +18,8 @@ export function convertToLocal(utcTime: string) {
   const ampmOffset = ampm.toLowerCase().startsWith("p") ? 12 : 0;
 
   const localDate = new Date(Date.now());
-  localDate.setUTCHours(parseInt(hourStr, 10) + ampmOffset);
+  // 12am is hour 0 and 12pm is hour 12
+  localDate.setUTCHours((parseInt(hourStr, 10) % 12) + ampmOffset);
   if (minuteStr) {
     localDate.setUTCMinutes(parseInt(minuteStr, 10));
   } else {
@@ -31,7 +32,7 @@ export function convertToLocal(utcTime: string) {
     minute: "2-digit",
   }).format(localDate);
 
-  return formatted.toLowerCase().replace(" ", "").replace(":00", "");
+  return formatted.toLowerCase().replace(/\s/, "").replace(":00", "");
 }
 
 class LocalZoneNameElement extends HTMLElement {

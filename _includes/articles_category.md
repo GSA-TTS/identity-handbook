@@ -25,17 +25,15 @@ includes:
 {%   endif %}
 {% endfor %}
 
-{% assign articles_no_subcategory = site.articles | where: "category", include.category.title | sort: "title" %}
+{% assign articles_no_subcategory = site.articles | where: "category", include.category.title | where_exp: "article", "article.subcategory == nil" | sort: "title" %}
 
-{% if articles_no_subcategory.size > 1 %}
+{% if articles_no_subcategory.size > 0 and subcategory_articles.size > 1 %}
 #### Other Articles
 {% endif %}
 
 {% for article in articles_no_subcategory %}
-{% unless article.subcategory %}
  - <span markdown="1" {% if article.redirect_to %}data-anchor{% endif %}>
    [{{article.title}}]({% include article_url.txt article=article %})
    </span>
    {% if article.description %}<br/>{{ article.description }}{% endif %}
-{% endunless %}
 {% endfor %}

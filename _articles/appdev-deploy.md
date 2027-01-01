@@ -111,7 +111,7 @@ Naming and labeling releases are automatically done in `identity-idp` after runn
 #### Share the pull request in `#login-prod-changes`
 Use the `/Announce pending Login.gov release PR` workflow in `#login-prod-changes` to announce the start of the deployment
 - Choose `Identity provider (identity-idp)` for the application
-- Enter the the PR link
+- Enter the PR link
 - The workflow will send a notification to the `#login-prod-changes` channel and [cross-post](https://slack.com/help/articles/203274767-Share-messages-in-Slack) to the `#login-appdev` and  `#login-delivery` channels for awareness.
 
 ![Announce release PR workflow]({{ site.baseurl }}/images/announce-release-pr-workflow.png)
@@ -160,7 +160,7 @@ Staging used to be deployed by this process, but this was changed to deploy the 
    ```bash
    aws-vault exec prod-power -- ./bin/asg-recycle prod idp
    ```
-   1. Be sure to post the estimated time of completion to the recycle announcment thread. This should be part of the recycle command output and it will allow others to know when the recycle should complete by. Example of completion message should look like the following (with different dates and times):
+   1. Be sure to post the estimated time of completion to the recycle announcement thread. This should be part of the recycle command output and it will allow others to know when the recycle should complete by. Example of completion message should look like the following (with different dates and times):
       ```bash
       Recycling prod-idp:
       Will increase to 24 instances in 300s (at 2026-02-04 08:27:58)
