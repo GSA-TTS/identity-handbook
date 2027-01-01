@@ -69,7 +69,7 @@ It's perfectly acceptable to manually create and arrange locale files and the st
 You can also take advantage of some automated tooling to assist in this process:
 
 - Running `make normalize_yaml` will format locale YAML files to alphabetize and normalize lines. This is also integrated into the testing pipeline, so it's important to note that if you do choose to manually edit files, you will need to run this command or at least make sure that the output would match.
-  - [See documentation for "Managing translation files"](https://github.com/18f/identity-idp#managing-translation-files)
+  - [See documentation for "Translations"](https://github.com/GSA-TTS/identity-idp/blob/main/docs/local-development.md#translations)
 - Running `i18n-tasks add-missing` will generate placeholder values for all missing keys.
   - [See documentation for "`i18n-tasks add-missing`"](https://github.com/glebm/i18n-tasks#add-missing-keys)
 

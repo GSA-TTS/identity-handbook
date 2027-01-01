@@ -86,7 +86,6 @@ The following considerations are essential for a successful removal:
     | sort @timestamp desc
     | filter path like "/api/saml/auth"
     | filter http_referer not like "secure.login.gov"
-    | limit 20
     | display
       replace(path, "/api/saml/auth", "") AS year,
       http_referer AS http_referer,
